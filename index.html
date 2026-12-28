@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISERICORDIA</title>
+<meta name="description" content="An online medieval sword fighting game. Try the combat in your browser.">
+<meta property="og:type" content="website"><meta property="og:title" content="MISERICORDIA"><meta property="og:description" content="An online medieval sword fighting game. Try the combat in your browser."><meta property="og:url" content="https://leo-boon.github.io/misericordia-site/"><meta property="og:image" content="https://leo-boon.github.io/misericordia-site/media/hero.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Cpath d='M-20-48h40l28 28v40l-28 28h-40l-28-28v-40z' fill='%230a101e' stroke='%23c22b3d' stroke-width='12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a101e;--band:#0f1829;--card:#15203a;--ink:#e9edf5;--mute:#a9b5ca;--steel:#c9d3e4;--blood:#c22b3d;--line:#263453}
+html{scroll-padding-top:60px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1,h2,h3{font-weight:600}h1{font-size:clamp(34px,8vw,104px);letter-spacing:.04em;line-height:.95}
+h2{font-size:clamp(34px,4.4vw,52px)}h3{font-size:26px}
+p{max-width:62ch}a{color:#f0808d}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--band)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:22px;overflow-x:auto;padding-block:12px;white-space:nowrap}nav a{color:var(--mute);text-decoration:none;font-weight:700}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+.lede{font-size:24px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.stats div{background:var(--bg);padding:18px}.stats b{display:block;font:700 40px/1 "Cormorant Garamond",Georgia,serif;color:var(--steel)}.stats span{color:var(--mute);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:22px}
+.card p{margin:.3em 0 0;color:var(--mute);font-size:19px}
+blockquote{margin:0;padding:22px 26px;border-left:3px solid var(--blood);background:var(--card);font-size:22px}
+blockquote cite{display:block;margin-top:10px;color:var(--mute);font-size:17px;font-style:normal}
+pre{overflow-x:auto;background:#0b0607;color:#e6dcd4;padding:20px;border:1px solid var(--line);font:13.5px/1.55 "JetBrains Mono",monospace;margin:0}
+.cm{color:#9b8a83}.kw{color:#e2707d}.ty{color:#9fb7d6}
+.snip{display:grid;gap:22px}.snip h3{margin-bottom:8px}.snip .src{color:var(--mute);font-size:17px;margin:8px 0 0}
+.pillars{display:grid;gap:10px;padding:0;list-style:none}.pillars li{padding:12px 16px;background:var(--card);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:18px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.tl{display:grid;gap:8px}.tl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.tl b{color:#f0808d;font-family:"Cormorant Garamond",Georgia,serif}
+main[data-p]{display:none}main[data-p].on{display:block}
+nav .w{align-items:center}nav a{flex:none}nav .brand{font:600 24px "Cormorant Garamond",Georgia,serif;color:var(--ink);margin-right:auto}nav a.cur{color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.go a{padding:12px 20px;border:1px solid var(--blood);color:var(--ink);text-decoration:none;font-weight:700}.go a:first-child{background:var(--blood);color:#fff}.hero .go a+a,.wide .go a+a{border-color:var(--steel);background:rgba(10,16,30,.45)}.go a:hover{border-color:var(--ink)}
+footer{padding:40px 0;color:var(--mute);font-size:17px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+.hero{position:relative;display:grid;align-items:end;min-height:min(86vh,820px);overflow:hidden;background:#101c33 url(media/hero.jpg) center 30%/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,16,30,.72) 72%,var(--bg))}
+.hero .w{position:relative;z-index:1;width:100%;padding-block:120px 56px}.hero p{font-size:clamp(23px,2.4vw,28px);margin:0;max-width:40ch;text-shadow:0 1px 12px #0a101e}
+.film{display:block;width:100%;aspect-ratio:16/9;background:#000;border:0}
+.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:56px}.row:nth-child(odd){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.row:nth-child(odd) img{order:2}
+.row img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.row p{color:var(--mute);margin:0}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr);gap:16px}.row:nth-child(odd) img{order:0}.row:nth-child(odd){grid-template-columns:minmax(0,1fr)}}
+.arms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 36px;margin-top:28px}.arms div{border-top:1px solid var(--steel);padding:16px 0 26px}.arms p{margin:0;color:var(--mute)}
+.wide{position:relative;display:grid;align-items:end;min-height:min(74vh,640px);padding:0;border:0;background:url(media/road.jpg) center/cover}.wide::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(10,16,30,.9) 85%,var(--bg))}.wide .w{position:relative;width:100%;padding-block:160px 48px}
+.cover{display:block;width:100%;max-width:330px;justify-self:center}.controls{list-style:none;margin:0;padding:0}.controls li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){.controls li{grid-template-columns:7.5em minmax(0,1fr)}}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:19px}footer a{color:var(--mute)}footer span{margin-right:auto}
+@media(max-width:600px){h1{font-size:11.2vw}nav .w{flex-wrap:wrap;gap:4px 18px;padding-block:8px}nav .brand{flex:0 0 100%}nav a{font-size:19px}}
+#ideas{max-width:900px}#ideas div{grid-template-columns:minmax(110px,220px) minmax(0,1fr)}
+@media(max-width:600px){#ideas div{grid-template-columns:1fr;gap:2px}}
+</style><link rel="stylesheet" href="play.css"><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<nav><div class="w"><a class="brand" href="#home">MISERICORDIA</a><a href="#play">Try the guards</a><a href="#watch">Watch</a><a href="#combat">Combat</a><a href="https://discord.gg/Ck2qP9X5M8" target="_blank" rel="noopener">Discord</a></div></nav>
+<main data-p="home">
+<header class="hero"><video muted loop playsinline preload="auto" poster="media/hero.jpg" src="media/hero.mp4" aria-hidden="true"></video>
+<div class="w"><h1>MISERICORDIA</h1>
+<p>An online medieval sword fighting game.</p>
+<div class="go"><a href="#play">Try the guards</a><a href="#watch">Watch a duel</a><a href="https://discord.gg/Ck2qP9X5M8" target="_blank" rel="noopener">Join the Discord</a></div></div></header>
+
+<section id="play"><div class="w play">
+<div id="stage" tabindex="0" role="group" aria-label="Guard demo. Arrow keys move the guard, Enter cuts."><div class="films"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video></div><canvas id="reticle" aria-hidden="true"></canvas><div class="hint"><button type="button" id="up"><span></span><svg viewBox="0 0 26 28" aria-hidden="true"><path d="M12.5 3h8L24 6.5V21l-3.5 4h-8L9 21V6.5zM9 11.5h15M16.5 3v8.5"/><path class="f" d="M15 5h3v5.5h-3zM4 9l3.5 5H.5zM3.2 14h1.6v6H3.2z"/></svg></button><button type="button" id="cut"><span></span><svg viewBox="0 0 26 28" aria-hidden="true"><path d="M12.5 3h8L24 6.5V21l-3.5 4h-8L9 21V6.5zM9 11.5h15M16.5 3v8.5"/><path class="f" d="M12.8 4h3.2v7H10V6.8z"/></svg></button><button type="button" id="down"><span></span><svg viewBox="0 0 26 28" aria-hidden="true"><path d="M12.5 3h8L24 6.5V21l-3.5 4h-8L9 21V6.5zM9 11.5h15M16.5 3v8.5"/><path class="f" d="M15 5h3v5.5h-3zM4 20l3.5-5H.5zM3.2 9h1.6v6H3.2z"/></svg></button></div><progress value="0" max="1" aria-label="Loading clips"></progress></div>
+<div>
+<h2>Try the combat in your browser!</h2>
+<ul class="keys mouse"><li><b>Hold right mouse</b><span>Move the mouse to pick a side</span></li><li><b>Left click</b><span>Cut from that side</span></li></ul>
+<ul class="keys touch"><li><b>Drag on him</b><span>Pick a side</span></li><li><b>Tap him</b><span>Cut from that side</span></li><li><b>Tap an attack</b><span>Throw that one</span></li></ul>
+<p id="say" aria-live="polite"></p>
+</div>
+</div></section>
+
+<section class="alt" id="watch"><div class="w">
+<h2>Duel at dusk</h2>
+<p>Gameplay from the castle map, fighting the guard on the bridge.</p>
+<video class="film" controls playsinline preload="none" poster="media/duel.jpg" src="media/duel.mp4" aria-label="Gameplay: a hooded swordsman crosses a bridge and duels the knight guarding it. No sound."></video>
+</div></section>
+
+<section><div class="w">
+<h2>Combat Design</h2>
+<div class="row"><img src="media/parry.jpg" alt="Sparks fly as two longswords meet on a wooden bridge" loading="lazy"><div><h3>Read the swing</h3><p>You block by guarding the side the attack comes from. The two sides next to it also block, but use a lot more stamina.</p></div></div>
+<div class="row"><img src="media/pit.jpg" alt="A bare-chested swordsman facing two opponents in a fenced mud pit" loading="lazy"><div><h3>Hold off a crowd</h3><p>One guard stops every blow that comes in from its side, so when you are outnumbered, where you stand matters as much as how you swing.</p></div></div>
+<div class="row"><img src="media/fallen.jpg" alt="The hooded swordsman stands over the beaten knight" loading="lazy"><div><h3>It ends quickly</h3><p>Without armour, a few longsword hits will kill you. Fighters stagger, bleed, lose limbs and go down where they were hit.</p></div></div>
+</div></section>
+
+<section class="wide"><div class="w">
+<h2>Play with friends</h2>
+<p>Host a game and they can join you. Fight duels in rounds, go free-for-all, or practise against bots that range from novice to master.</p>
+<p>There's no public download yet. The Discord server is the place to follow the game and find people to fight.</p>
+<div class="go"><a href="https://discord.gg/Ck2qP9X5M8" target="_blank" rel="noopener">Join the Discord</a><a href="#combat">How combat works</a></div>
+</div></section>
+</main>
+<main data-p="combat">
+<section style="border-top:0"><div class="w two">
+<div><h2>How combat works</h2>
+<p>There are eight sides you can guard: high, low, left, right and the four diagonals. Whichever side you guard is also where your next attack comes from.</p>
+<p>The side you pick blocks best. The two beside it still stop a blow, but cost you far more stamina. The other five are open.</p>
+<p>Blocking is quick and cheap. Swinging commits you, and that's when you can be punished.</p></div>
+<svg class="cover" id="cover" viewBox="-120 -120 240 240" role="img" aria-label="The reticle guarding high: the top side is bright, its two neighbours are fainter and the other five sides are open"></svg>
+</div></section>
+<section class="alt"><div class="w two">
+<div><h2>Controls</h2><ul class="controls"><li><b>Hold right mouse</b><span>Move to pick the side you guard</span></li><li><b>Left click</b><span>Cut from that side</span></li><li><b>Mouse wheel</b><span>The guard's other attacks, often a thrust or a sweep</span></li><li><b>Q</b><span>Bash with the pommel, shield or shaft. It can't be blocked</span></li><li><b>E</b><span>Kick. It breaks any guard and floors a tired opponent</span></li><li><b>Space</b><span>Dodge</span></li><li><b>Tab</b><span>Draw or sheathe your weapon</span></li><li><b>1 to 4</b><span>Switch weapon</span></li></ul></div>
+<div><h2>Beyond the block</h2>
+<h3>Feint</h3><p>Start a swing, then call it off. If they moved to block it, another side just opened.</p>
+<h3>Riposte</h3><p>Parry a blow and you get a short chance to answer with a fast attack.</p>
+<h3>Stun and finish</h3><p>Every block wears a fighter down. Stun them and you can end it with a finisher.</p></div>
+</div></section>
+</main>
+<main data-p="dev">
+<section style="border-top:0"><div class="w two"><div><h2>Development notes</h2>
+<p>MISERICORDIA is built in Unreal Engine 5.8 by Leo. The combat system underneath is called 8-DMC.</p>
+<p>Hold right mouse and drag to pick one of eight sides to guard. Let go and click, and you swing from that side. Your guard and your next attack are the same thing, which means you're always pointed somewhere. Blocking is quick and cheap. Swinging commits you, and that's where you get punished.</p></div>
+<div><div class="stats">
+<div><b>309</b><span>commits since 19 Sep 2026</span></div>
+<div><b>74k</b><span>lines of C++ in the game module</span></div>
+<div><b>80</b><span>automated test files</span></div>
+<div><b>27</b><span>design and engineering docs, about 180k words</span></div></div></div></section>
+<section class="alt"><div class="w">
+<h2>Design decisions</h2>
+<div class="tl" id="ideas"></div>
+</div></section>
+
+<section id="docs"><div class="w">
+<h2>From the docs</h2>
+<p>I write a lot down, partly so I don't argue with myself about the same thing twice. Some bits I like:</p>
+<div class="snip">
+<blockquote>The goal is to create a melee combat system where every block and swing feels intentional. The victor is decided by reading the opponent and outthinking them.<cite>8DMC Design Document, introduction</cite></blockquote>
+
+<div><h3>The block rule</h3>
+<p>Server, hit judge and the attacker's own client all ask this one function, so they can't disagree about whether something was blocked.</p>
+<pre><span class="cm">// The one rule for whether a guard stops a blow. The server's strike judge, the blow it
+// then lands and the attacker's own client predicting its rebound all ask it, so from
+// the same facts they cannot answer differently. Pure logic, unit-tested.</span>
+<span class="kw">namespace</span> EightDMC::BlockRule
+{
+	<span class="kw">struct</span> <span class="ty">FBlow</span>
+	{
+		<span class="ty">FVector</span> LocalImpact = FVector::ZeroVector;   <span class="cm">// in the defender's frame</span>
+		<span class="ty">FVector</span> LocalMotion = FVector::ZeroVector;   <span class="cm">// the blade's motion</span>
+		<span class="ty">ECombatDirection</span> AttackDirection;
+		<span class="ty">ECombatAttackInput</span> AttackInput;           <span class="cm">// a thrust is blocked as its side</span>
+		<span class="kw">bool</span> bRiposte = <span class="kw">false</span>;
+		<span class="ty">TOptional</span>&lt;<span class="kw">float</span>&gt; AttackerBearingDegrees;
+	};
+}</pre>
+<p class="src">Source/EightDMC/Combat/BlockRule.h (abridged)</p></div>
+
+<div><h3>Animation bugs I kept seeing, so I named them</h3>
+<p>Easier to say "that's an AF-02 again" than describe it from scratch every time.</p>
+<table class="stack"><thead><tr><th>ID</th><th>Fault</th><th>Looks like</th><th>Probe and fix</th></tr></thead><tbody id="af"></tbody></table>
+<p class="src">Docs/Animation_Faults.md (abridged)</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="craft"><div class="w two">
+<div>
+<h2>How it's built</h2>
+<p>Some rules I'm strict about: gameplay logic stays in C++, not Blueprint. Combat maths gets unit tests. No hardcoded tuning numbers, they live in a data asset I can tweak while playing.</p>
+</div>
+<div class="tl" id="tools"></div>
+</div></section>
+
+</main>
+<footer><div class="w"><span>MISERICORDIA is in development for PC. No release date yet.</span><a href="#combat">Combat</a><a href="#dev">Development notes</a><a href="https://discord.gg/Ck2qP9X5M8" target="_blank" rel="noopener">Discord</a></div></footer>
+
+<script>{
+const ideas=[['Hit direction','Whether you block a hit depends on the path the blade took to reach you. I also tried using the direction of the attack itself, and preferred this one after playing both.'],
+['Bots','Bots see a swing, wait for their reaction time, then commit to a block. Cancelling the swing before that fools them, so feints work without any extra code. Difficulty changes how fast they react and how firmly they commit.'],
+['Parrying','I tried a version that knocked fighters back on every hit. It felt bad to play, so it is switched off.'],
+['Weapon training (planned)','Players become proficient with a weapon by sparring with wooden ones. There are no combat levels.'],
+['Crafting (planned)','Short timing games that use the same eight directions as combat.']];
+document.getElementById('ideas').innerHTML=ideas.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const af=[['AF-01','Double blend','The clip blends out more than once, as if still deciding which pose','Measure the hand\'s distance to its settled spot each frame; hand over the moment the clip ends on the guard'],
+['AF-02','Wrong foot','After a clip the feet slide past each other or snap','Attack end probe; lead-in and lead-out steps baked into 23 sword clips'],
+['AF-04','Waist twist','Chest facing away from the legs','Thigh against arm yaw in play; untwisted guards spread over the spine'],
+['AF-08','Flicker','Arms flash between guards','Guard change log against pose weights; a 0.3 s guard change cooldown']];
+document.getElementById('af').innerHTML=af.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+const tools=[['Tests','80 test files, mostly the combat maths, so I find out when something breaks before I play it'],
+['Probes','Small scripts that measure what I\'m seeing, like how far a foot slid, so "it looks off" turns into a number'],
+['Debug','Console commands to force a hit from any side, pause, spawn bots, record poses'],
+['Pipeline','Scripts that retarget and mirror animations and build the attack tables, so changing a clip doesn\'t mean redoing everything by hand'],
+['Docs','A design doc, what\'s done and what isn\'t, what I tried and threw out, and playtest notes']];
+document.getElementById('tools').innerHTML=tools.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+// the game's reticle, guarding high
+const cn=(i,r)=>{const a=(i-.5)*Math.PI/4;return (Math.sin(a)*r).toFixed(1)+' '+(-Math.cos(a)*r).toFixed(1)};
+document.getElementById('cover').innerHTML=[1,.4,.12,.12,.12,.12,.12,.4].map((o,i)=>`<path d="M${cn(i,92)}L${cn(i+1,92)}L${cn(i+1,108)}L${cn(i,108)}Z" fill="#f5f0e6" opacity="${o}"/>`).join('');
+const pages=['home','combat','dev'],spots=['play','watch'],route=()=>{const h=location.hash.slice(1),p=pages.includes(h)?h:'home';document.querySelectorAll('main[data-p]').forEach(m=>m.classList.toggle('on',m.dataset.p==p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('cur',!a.classList.contains('brand')&&a.getAttribute('href')=='#'+h));spots.includes(h)?document.getElementById(h).scrollIntoView():scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+const film=document.querySelector('.hero video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?film.play().catch(()=>{}):film.pause()));seen.observe(film);
+}</script>
+<script src="play.js"></script>
+</body></html>
